@@ -1,32 +1,27 @@
-/* ============================================================
-   index.css  (save as frontend/src/index.css)
-   Background: your original black
-   Fonts + accent: from version 2 (Bricolage Grotesque, Figtree, periwinkle)
-   ============================================================ */
-
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap");
+/* TraceFlow — Cinematic Workflow Command Centre (frontend/src/index.css) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500..700&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* black surfaces, each step a touch lighter */
-  --color-ink-950: #09090b;
-  --color-ink-900: #0f0f13;
-  --color-ink-800: #16161b;
-  --color-ink-700: #202027;
+  --color-ink-950: #07080b;
+  --color-ink-900: #0c0e13;
+  --color-ink-800: #12151b;
+  --color-ink-700: #1b1f27;
 
-  --color-fg: #ececf1;
-  --color-muted: #9a9aa8;
-  --color-dim: #62626f;
+  --color-fg: #eef1f6;
+  --color-muted: #98a1b2;
+  --color-dim: #5d6575;
 
-  /* one accent (periwinkle) + status colors */
-  --color-accent: #8b9bff;
-  --color-ok: #5eead4;
-  --color-bad: #fb7185;
-  --color-warn: #fbbf24;
+  --color-accent: #4d8dff;
+  --color-ice: #b9defa;
+  --color-violet: #9a8cf0;
+  --color-ok: #6fdcb4;
+  --color-bad: #ff7b8a;
+  --color-warn: #f2c46d;
 
   --animate-fade: fade 0.2s ease-out;
   --animate-pop: pop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -36,104 +31,97 @@
     to   { opacity: 1; }
   }
   @keyframes pop {
-    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    from { opacity: 0; transform: translateY(6px) scale(0.99); }
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
 
-/* background: your original black. The glow is very faint.
-   Delete the background-image lines if you want it 100% flat. */
 body {
-  background-color: #09090b;
-  background-image: radial-gradient(
-    56rem 22rem at 50% -12%,
-    rgb(139 155 255 / 0.07),
-    transparent 62%
-  );
+  background-color: #07080b;
+  background-image:
+    radial-gradient(60rem 28rem at 10% -10%, rgb(77 141 255 / 0.09), transparent 60%),
+    radial-gradient(44rem 24rem at 100% 100%, rgb(154 140 240 / 0.06), transparent 60%);
   background-attachment: fixed;
   color: var(--color-fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-/* card surface: faint gradient, soft edge, top highlight */
-.card {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.018));
-  border: 1px solid rgb(255 255 255 / 0.09);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.06),
-    0 24px 40px -26px rgb(0 0 0 / 0.9);
+/* layered obsidian surfaces */
+.surface {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.012));
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 30px 50px -34px #000;
 }
-
-/* solid panel for modals (readable over the blurred backdrop) */
 .panel {
-  background: #0e0e12;
+  background: #0b0d12;
   border: 1px solid rgb(255 255 255 / 0.1);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.06),
-    0 40px 80px -30px rgb(0 0 0 / 0.9);
+  box-shadow: 0 40px 80px -30px #000;
 }
 
-/* light that follows the cursor inside a card (set from App.jsx) */
-.spotlight {
-  position: relative;
-  isolation: isolate;
+/* a workflow lane: a status rail on the left shows its latest real run state */
+.lane { position: relative; transition: background 0.2s; }
+.lane:hover { background: rgb(255 255 255 / 0.02); }
+.lane::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 16%; bottom: 16%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rail, rgb(255 255 255 / 0.08));
+  transition: background 0.3s;
 }
-.spotlight::before {
+
+/* signal path: nodes joined by wires. Wire state mirrors the latest event status. */
+.node {
+  font: 500 11px var(--font-mono);
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: var(--color-ink-800);
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition: border-color 0.3s, color 0.3s;
+}
+.node[data-trigger] { color: var(--color-violet); border-color: rgb(154 140 240 / 0.35); }
+.node[data-s="completed"] { border-color: rgb(185 222 250 / 0.45); color: var(--color-ice); }
+.node[data-s="running"], .node[data-s="pending"] {
+  border-color: rgb(77 141 255 / 0.55);
+  color: #cfe0ff;
+  animation: nodePulse 1.6s ease-in-out infinite;
+}
+.node[data-s="failed"] { border-color: rgb(255 123 138 / 0.4); }
+
+.wire {
+  position: relative;
+  flex: 1 0 28px;
+  max-width: 72px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.14);
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.wire[data-s="completed"] { background: var(--color-ice); }
+.wire[data-s="failed"] { background: rgb(255 123 138 / 0.7); }
+.wire[data-s="running"]::after, .wire[data-s="pending"]::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(139 155 255 / 0.11),
-    transparent 45%
-  );
-}
-.spotlight:hover::before {
-  opacity: 1;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  animation: travel 1.4s linear infinite;
 }
 
-/* periwinkle icon tile with glow */
-.icon-tile {
-  display: grid;
-  place-items: center;
-  color: #0b0b14;
-  background: linear-gradient(135deg, #b4bfff, #7f90ff);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.5),
-    0 10px 28px -8px rgb(139 155 255 / 0.65);
+@keyframes travel { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes nodePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(77 141 255 / 0); }
+  50% { box-shadow: 0 0 14px -2px rgb(77 141 255 / 0.45); }
 }
 
-.glow {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 10px 26px -10px rgb(139 155 255 / 0.8);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-::selection {
-  background: rgb(139 155 255 / 0.35);
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-ink-700) transparent;
-}
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 8px; }
+::selection { background: rgb(77 141 255 / 0.35); }
+* { scrollbar-width: thin; scrollbar-color: var(--color-ink-700) transparent; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
