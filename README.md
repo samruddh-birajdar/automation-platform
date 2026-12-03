@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-# ⚡ Advanced Automation Backend Engine
-
-An industry-level, event-driven automation platform built to handle business workflows across different systems. This project replaces scattered automation scripts and low-code workflows with one reliable, self-hosted backend.
-
-<img src="docs/Architecture.svg" alt="System Architecture" width="100%" />
-=======
 # ⚡ TraceFlow
 
 An industry-level, event-driven automation platform built to handle business workflows across different systems. This project replaces scattered automation scripts and low-code workflows with one reliable, self-hosted backend.
@@ -12,7 +5,7 @@ An industry-level, event-driven automation platform built to handle business wor
 <p align="center">
   <img src="docs/Architecture.svg" alt="TraceFlow System Architecture" width="100%">
 </p>
->>>>>>> 00aabc6 (docs: rename to TraceFlow)
+
 
 ## 🚀 Features
 - **Webhook Ingestion:** Receives events from external providers (Stripe, Shopify) with signature verification.
