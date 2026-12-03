@@ -3,7 +3,7 @@
 An industry-level, event-driven automation platform built to handle business workflows across different systems. This project replaces scattered automation scripts and low-code workflows with one reliable, self-hosted backend.
 
 <p align="center">
-  <img src="Automation-Backend/docs/workflow_platform_architecture.png" alt="TraceFlow System Architecture" width="100%">
+  <img src="Automation-Backend/docs/architecture.svg" alt="TraceFlow System Architecture" width="100%">
 </p>
 
 
@@ -138,15 +138,3 @@ git add .
 git commit -m "docs: add comprehensive README with architecture and design patterns"
 git push
 ```
-
-## 📸 Screenshots
-<<<<<<< HEAD
-![Dashboard](screenshots/CreatingWorkflow.png)
-![Stripe](screenshots/CardPayment.png)
-![Live Logs](screenshots/AutomatedWorkflow.png)
-![Render](screenshots/Render_Testing.png)
-=======
-![Dashboard](docs/CreatingWorkflow.png)
-![Stripe](docs/CardPayment.png)
-![Live Logs](docs/AutomatedWorkflow.png)
->>>>>>> 00aabc6 (docs: rename to TraceFlow)
