@@ -3,7 +3,7 @@
 An industry-level, event-driven automation platform built to handle business workflows across different systems. This project replaces scattered automation scripts and low-code workflows with one reliable, self-hosted backend.
 
 <p align="center">
-  <img src="docs/Architecture.svg" alt="TraceFlow System Architecture" width="100%">
+  <img src="Automation-Backend/docs/workflow_platform_architecture.png" alt="TraceFlow System Architecture" width="100%">
 </p>
 
 
